@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import { IconBrandGithub } from "@tabler/icons-react";
+import { projectData } from "@/project-data";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import yoloPoseDeadlift from "@/assets/barbell-cv/yolo_pose_deadlift_inference.jpg";
 import peltConcentric from "@/assets/barbell-cv/pelt_concentric.png";
@@ -342,6 +343,19 @@ export default function BarbellCVPage() {
             per-rep velocity estimates using pose detection, signal smoothing,
             and automated phase detection. I wanted something fast, free, and
             mine. So I built it.
+          </p>
+
+          <p
+            className="mb-12 text-[11px] leading-[1.7] text-muted-foreground/60"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            AI was used in the development of this project.{" "}
+            <a
+              href="#disclosures"
+              className="underline underline-offset-2 transition-colors hover:text-muted-foreground"
+            >
+              See Disclosures.
+            </a>
           </p>
 
           <PipelineCard />
@@ -934,6 +948,62 @@ export default function BarbellCVPage() {
           </div>
         </div>
       </StageSection>
+
+      {/* ── Disclosures ───────────────────────────────────────────────────────── */}
+      {(() => {
+        const barbellProject = projectData.find((p) => p.pageLink === "BarbellCV");
+        const disclosures = barbellProject?.additionalSections?.find(
+          (s) => s.title === "Disclosures"
+        );
+        if (!disclosures) return null;
+
+        const [intro, ...items] = disclosures.text
+          .split(/\n\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        return (
+          <section
+            id="disclosures"
+            className="border-t border-border py-[88px] [scroll-margin-top:80px] max-sm:py-[60px]"
+          >
+            <div className="mx-auto max-w-[860px] px-9 max-sm:px-5">
+              <Eyebrow>Disclosures</Eyebrow>
+              <h2
+                className="mb-7 text-[clamp(28px,3.8vw,42px)] font-bold leading-[1.05] tracking-[-0.025em]"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  color: "hsl(var(--primary))",
+                }}
+              >
+                AI Use & Personal Contributions
+              </h2>
+              <Prose className="mb-8">{intro}</Prose>
+              <ul className="list-none">
+                {items.map((item) => {
+                  const dashIdx = item.indexOf(" — ");
+                  const label = dashIdx !== -1 ? item.slice(0, dashIdx) : null;
+                  const body = dashIdx !== -1 ? item.slice(dashIdx + 3) : item;
+                  return (
+                    <li
+                      key={label ?? body}
+                      className="flex items-baseline gap-3 border-b border-border py-4 text-[13px] leading-[1.7] text-muted-foreground before:flex-shrink-0 before:font-bold before:text-accent before:content-['→']"
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
+                      <span>
+                        {label && (
+                          <strong className="text-foreground">{label} — </strong>
+                        )}
+                        {body}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* ── Footer ────────────────────────────────────────────────────────────── */}
       <footer className="border-t border-border pb-[88px] pt-16">

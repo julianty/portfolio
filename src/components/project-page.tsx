@@ -37,6 +37,14 @@ const ProjectPage = ({ project }: { project: Project }) => {
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
           {project.longDescription}
         </p>
+        {project.additionalSections?.some((s) => s.title === "Disclosures") && (
+          <p className="mt-3 text-sm text-muted-foreground/70">
+            AI was used in the development of this project.{" "}
+            <a href="#disclosures" className="underline underline-offset-2 hover:text-foreground transition-colors">
+              See Disclosures.
+            </a>
+          </p>
+        )}
       </section>
       {/* Source Code and Demo Links */}
       {(project.link.github || project.link.live) && (
@@ -187,6 +195,27 @@ const ProjectPage = ({ project }: { project: Project }) => {
           </p>
         </section>
       )}
+
+      {/* Additional Sections */}
+      {project.additionalSections?.map((section) => (
+        <section
+          key={section.title}
+          id={section.title.toLowerCase().replace(/\s+/g, "-")}
+          className="mb-12"
+        >
+          <SectionHeader>{section.title}</SectionHeader>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-muted-foreground md:text-base">
+            {section.text}
+          </p>
+          {section.img && (
+            <img
+              src={section.img}
+              alt={section.title}
+              className="mt-4 rounded-xl border border-border/50 shadow-sm"
+            />
+          )}
+        </section>
+      ))}
     </div>
   );
 };

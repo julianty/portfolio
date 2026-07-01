@@ -490,6 +490,18 @@ Map<String, int> sessionCount = sessionDocs.fold({}, (map, doc) {
       github: "https://github.com/julianty/barbell-speed-estimator",
       live: "",
     },
+    additionalSections: [
+      {
+        title: "Disclosures",
+        text: `Claude was used to generate the majority of the code in this project. The following describes my personal contributions.
+
+Code Vetting — I read through all key data-processing routines in Python to verify correctness: checking that pose keypoints were being extracted cleanly, that the smoothing window wasn't introducing lag artifacts, and that detected phase boundaries aligned with expected lifting biomechanics.
+
+Pipeline Architecture — My background in data analysis shaped the overall pipeline structure — pose detection → coordinate extraction → signal smoothing → phase detection → velocity estimation. Claude proposed and implemented the specific algorithms to trial at each stage, including Ruptures for changepoint-based phase segmentation and a peak-trough approach for rep boundary detection.
+
+Data Collection — All training footage was sourced from my own powerlifting sessions. I filmed from multiple camera angles, ran each through the pipeline, and used the quality of the tracking output to evaluate positions — concluding with specific angle recommendations documented in the write-up.`,
+      },
+    ],
   },
 ];
 
@@ -515,10 +527,17 @@ export type Project = {
   demo?: Demo[];
   outcomes?: string;
   whatILearned?: string;
+  additionalSections?: AdditionalSection[];
 };
 
 type Demo = {
   type: string;
   src: string;
   commentary?: string;
+};
+
+type AdditionalSection = {
+  title: string;
+  text: string;
+  img?: string;
 };
