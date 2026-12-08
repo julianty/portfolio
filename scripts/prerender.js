@@ -15,6 +15,7 @@ const routes = [
   "/projects/birthday-ping",
   "/projects/PomodoroTimer",
   "/projects/BarbellCV",
+  "/projects/TrafficFlowEstimator",
 ];
 
 const template = fs.readFileSync(

@@ -10,6 +10,7 @@ import juliantyartHighlight from "@/assets/juliantyart Highlight.png";
 import pomodoroHighlight from "@/assets/My Pomodoro Highlight.png";
 import birthdayPingHighlight from "@/assets/Birthday Ping Highlight.png";
 import barbellCVHighlight from "@/assets/barbell-cv/yolo_pose_deadlift_inference.jpg";
+import trafficFlowHighlight from "@/assets/traffic-flow/pipeline-diagram-thumbs.png";
 export const projectData = [
   {
     title: "Corpore Sano",
@@ -398,7 +399,6 @@ function toConfidence(score: number): ImportedBirthdayCandidate["confidence"] {
   },
   {
     title: "Pomodoro Timer",
-    pinned: true,
     description:
       "Cross-platform Flutter web app for focused work sessions — timer, category tracking, and a dashboard with charts and activity heatmap",
     image: pomodoroHighlight,
@@ -500,6 +500,40 @@ Code Vetting — I read through all key data-processing routines in Python to ve
 Pipeline Architecture — My background in data analysis shaped the overall pipeline structure — pose detection → coordinate extraction → signal smoothing → phase detection → velocity estimation. Claude proposed and implemented the specific algorithms to trial at each stage, including Ruptures for changepoint-based phase segmentation and a peak-trough approach for rep boundary detection.
 
 Data Collection — All training footage was sourced from my own powerlifting sessions. I filmed from multiple camera angles, ran each through the pipeline, and used the quality of the tracking output to evaluate positions — concluding with specific angle recommendations documented in the write-up.`,
+      },
+    ],
+  },
+  {
+    title: "Traffic Flow Estimator",
+    pinned: true,
+    description:
+      "A vehicle counter built with classical computer vision in C++17, with hand-written BFS labeling, heap-based NMS and union-find grouping, graded against footage I shot and counted by hand.",
+    image: trafficFlowHighlight,
+    skills: ["C++17", "OpenCV", "Computer Vision", "Data Structures", "Python"],
+    technologies: [
+      "C++17",
+      "OpenCV",
+      "Computer Vision",
+      "Data Structures",
+      "Python",
+    ],
+    pageLink: "TrafficFlowEstimator",
+    link: {
+      github: "https://github.com/julianty/traffic-flow-estimator",
+      live: "",
+    },
+    additionalSections: [
+      {
+        title: "Disclosures",
+        text: `Claude was used to write most of the supporting code in this project: the tests, benchmarks, grading scripts and figures. I wrote the main loop, data structures, and data flow by hand to develop my understanding of C++ and data structures.
+
+Data structures — BFS connected-components labeling, a max-heap for non-max suppression, union-find with path compression and union by rank for fragment grouping, and a nearest-first tracker, all in C++17.
+
+Architecture — I planned the pipeline with Claude: which stages it has, what each one is compared against, and what to leave out.
+
+Footage & ground truth — I shot the I-5 clips from the overpass, stabilized them, and counted every crossing by hand, frame by frame.
+
+AI-assisted — Claude wrote the correctness checks, the brute-force benchmark counterparts, the timing harness, the Python grading and plotting scripts, and helped draft the report and its figures.`,
       },
     ],
   },
