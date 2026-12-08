@@ -525,15 +525,15 @@ Data Collection — All training footage was sourced from my own powerlifting se
     additionalSections: [
       {
         title: "Disclosures",
-        text: `Claude was used to write most of the supporting code in this project: the tests, benchmarks, grading scripts and figures. I wrote the main loop, data structures, and data flow by hand to develop my understanding of C++ and data structures.
+        text: `Claude was used to write most of the supporting code in this project: the tests, benchmark harnesses, grading scripts and figures. I wrote the main loop, data structures, and data flow by hand to develop my understanding of C++ and data structures.
 
-Data structures — BFS connected-components labeling, a max-heap for non-max suppression, union-find with path compression and union by rank for fragment grouping, and a nearest-first tracker, all in C++17.
+Data structures — BFS connected-components labeling, a max-heap for non-max suppression, union-find with path compression and union by rank for fragment grouping, and a nearest-first tracker, all in C++17. I also wrote the brute-force counterparts they're benchmarked against: label propagation and a selection-scan NMS.
 
 Architecture — I planned the pipeline with Claude: which stages it has, what each one is compared against, and what to leave out.
 
 Footage & ground truth — I shot the I-5 clips from the overpass, stabilized them, and counted every crossing by hand, frame by frame.
 
-AI-assisted — Claude wrote the correctness checks, the brute-force benchmark counterparts, the timing harness, the Python grading and plotting scripts, and helped draft the report and its figures.`,
+AI-assisted — Claude wrote the correctness checks, the benchmark and timing harnesses, the Python grading and plotting scripts, and helped draft the report and its figures.`,
       },
     ],
   },

@@ -581,6 +581,7 @@ export default function TrafficFlowPage() {
                 "Max-heap and heap-based NMS",
                 "Union-find fragment grouping",
                 "Nearest-first tracker and line-crossing counter",
+                "Brute-force counterparts: label propagation and selection-scan NMS",
               ]}
             />
           </div>
@@ -598,7 +599,7 @@ export default function TrafficFlowPage() {
               <ArrowList
                 items={[
                   <>
-                    Correctness checks, benchmarks, grading and plotting
+                    Correctness checks, benchmark harnesses, grading and plotting
                     scripts.{" "}
                     <a
                       href="#disclosures"
