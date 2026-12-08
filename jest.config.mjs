@@ -1,6 +1,8 @@
 import { createDefaultPreset } from "ts-jest";
 
-const tsJestTransformCfg = createDefaultPreset().transform;
+const tsJestTransformCfg = createDefaultPreset({
+  tsconfig: "<rootDir>/tsconfig.jest.json",
+}).transform;
 
 /** @type {import("jest").Config} **/
 export default {
@@ -10,6 +12,7 @@ export default {
     ...tsJestTransformCfg,
   },
   moduleNameMapper: {
+    "\\.(png|jpe?g|gif|svg|webp|mp4|webm)$": "<rootDir>/test/__mocks__/fileMock.cjs",
     "^@/(.*)$": "<rootDir>/src/$1",
   },
 };
