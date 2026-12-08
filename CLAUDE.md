@@ -45,6 +45,10 @@ The AI chatbox in `HeroSection` sends messages to a Cloudflare Worker at `https:
 
 Only `src/lib/workers.spec.ts` exists so far. Tests run with Jest + ts-jest in a Node environment (`npm run test`).
 
+- ts-jest compiles with `tsconfig.jest.json` (extends `tsconfig.app.json`, overrides to CommonJS + `esModuleInterop`). It is not referenced from `tsconfig.json`, so `tsc -b` ignores it.
+- Image/video imports (`.png`, `.jpg`, `.gif`, `.mp4`, …) map to `test/__mocks__/fileMock.cjs` via `moduleNameMapper` in `jest.config.mjs`.
+- Tests must never call the live chatbox worker — each real request is a paid Claude call. `workers.spec.ts` stubs `global.fetch`; do the same in any test that reaches `getChatResponse`.
+
 ---
 
 ## SEO & Crawlability Roadmap
