@@ -151,6 +151,7 @@ function Figure({
       <img
         src={src}
         alt={alt}
+        loading="lazy"
         className="w-full rounded-lg border border-border"
       />
       {caption && (
@@ -523,7 +524,7 @@ export default function TrafficFlowPage() {
             <>
               <Strong>It doesn't show the pipeline generalizes.</Strong> All
               three I-5 clips were shot the same day from the same spot, so
-              time of day, lighting, camera angle and traffic don't vary.
+              time of day, lighting, shadows and traffic don't vary.
             </>,
             <>
               <Strong>The ground truth is one person's count.</Strong> While
@@ -654,14 +655,14 @@ export default function TrafficFlowPage() {
             frame by frame. Apart from one false count I couldn't explain,
             every error on the I-5 clips was the same thing:{" "}
             <Strong>one vehicle split into two blobs</Strong>, each with its own
-            track, so it was counted twice. A silver car whose middle matched
-            the road, a truck's ladder rack, an SUV's roof rack. Merged
+            track, so it was counted twice: a silver car, a truck's ladder
+            rack, an SUV's roof rack. Merged
             vehicles and tracking failures didn't show up.
           </Prose>
           <Prose>
             That evidence is what led me to add union-find grouping: merge
-            blobs that sit on top of each other in the same lane before they
-            reach the tracker.
+            blobs that sit directly above one another, with little vertical
+            gap between them, before they reach the tracker.
           </Prose>
         </div>
 
